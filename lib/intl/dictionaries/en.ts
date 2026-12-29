@@ -5,12 +5,12 @@ const en = {
     siteName: "One Glyde Middle East & Asia",
     homeTitle: "Drone Façade Cleaning for the Middle East and Asia | One Glyde",
     homeDescription:
-      "One Glyde cleans high-rise façades with a drone while the crew stays on the ground. For towers in the Middle East and Asia.",
+      "Drone façade cleaning and high-rise window cleaning for towers in the Middle East and Asia. The drone goes up and our crew stays on the ground. Book a site survey with One Glyde.",
     buildingsTitle: "Middle East Buildings and Façades We Clean by Drone",
     buildingsDescription:
       "Glass curtain walls, metal cladding, concrete and stone: how One Glyde assesses and cleans the façades of the Middle East's towers, and where the limits are.",
     contactTitle: "Book a Site Survey in the Middle East or Asia",
-    contactDescription: "Tell us about your building. One Glyde replies with the next steps for a survey and a priced plan.",
+    contactDescription: "Send One Glyde your building's address and height. We'll reply with the next steps for a site survey and a priced façade cleaning plan.",
   },
   nav: {
     siteName: "One Glyde Middle East & Asia",
@@ -43,40 +43,40 @@ const en = {
       { value: "0", label: "Crew working at height" },
       { value: "120 m", label: "Height the system reaches" },
       { value: "RO", label: "Purified water, to limit spotting on glass" },
-      { value: "16", label: "Languages we answer enquiries in" },
+      { value: "5", label: "Languages we answer enquiries in" },
     ],
     why: {
       label: "Why drones here",
       title: "Made for dust, heat and height",
-      intro: "Towers in the Gulf collect dust fast and are hard to reach. These are the four reasons owners and facility teams ask us about drones.",
+      intro: "Glass towers in the Gulf get dusty within days and are awkward to reach. These are the four reasons building owners and facility managers call us.",
       items: [
-        { title: "Dust and sand", body: "Little rain falls to rinse a façade, so dust settles and stays. A drone can be set up quickly, which makes more frequent washes practical." },
-        { title: "Summer heat", body: "Summer afternoons are too hot for people to work on a façade. With a drone, no one is on the façade in the heat; the crew works from the ground." },
-        { title: "Height", body: "The taller the building, the more time and risk goes into getting people to the glass. The drone goes instead, in planned drops, zone by zone." },
-        { title: "Water", body: "Water is filtered to RO quality on the ground and applied through a controlled nozzle, so it goes where it is needed." },
+        { title: "Dust and sand", body: "It hardly rains here, so dust lands on the glass and stays there. A drone is quick to set up, so washing a façade more often stops being a big project." },
+        { title: "Summer heat", body: "By midday in summer, a façade is no place for a person. With a drone nobody is up there. Our crew works from the ground." },
+        { title: "Height", body: "The taller the tower, the more of the job is just getting people to the glass. We send the drone up instead and work down the building one drop at a time." },
+        { title: "Water", body: "We filter the water to RO quality on the ground and spray it through a controlled nozzle, so little is wasted and the glass dries without spots." },
       ],
     },
     process: {
       label: "How a job runs",
       title: "From survey to report",
-      intro: "Four steps, from the first visit to the final report.",
+      intro: "Every job follows the same four steps, whether it is one building or several.",
       steps: [
-        { title: "Site survey", body: "We assess the façade, height, access, wind, nearby airports and no-fly zones, and where the ground unit can stand." },
-        { title: "Plan and quote", body: "You receive a priced plan: scope, schedule, water routing and the safety measures for your site." },
-        { title: "Cleaning", body: "The crew sets up the ground unit, closes off the area below and flies the planned drops from the ground." },
-        { title: "Report", body: "You receive a before-and-after report of the areas cleaned, with images from the drone." },
+        { title: "Site survey", body: "We look at the façade, the height, the access, the wind and what is nearby, and work out where the ground unit can stand." },
+        { title: "Plan and quote", body: "You get a priced plan covering the scope, the schedule, the water route and the safety measures for your site." },
+        { title: "Cleaning", body: "On the day our crew sets up the ground unit, closes off the area below and flies the planned drops from the ground." },
+        { title: "Report", body: "Afterwards you get a before-and-after report of what was cleaned, with photos from the drone." },
       ],
     },
     buildings: {
       label: "Buildings",
       title: "Made for the Middle East's façades",
-      body: "Glass towers, metal-clad podiums, concrete and stone. See how we assess each kind of façade, and where a drone is and is not the right tool.",
+      body: "Glass towers, metal-clad podiums, concrete and stone. See how we assess each type of façade, and where a drone is the right tool and where it isn't.",
       cta: "See the buildings we clean",
     },
     tech: {
       label: "Technology",
       title: "The drone, and what stays on the ground",
-      body: "The aircraft carries only the nozzle and the hose. Water, pump and filtration stay on the ground, so its lift goes into cleaning.",
+      body: "The drone carries the nozzle and the hose, and nothing else. The water, pump and filters stay on the ground, so all of its lift goes into the cleaning.",
       items: [
         { title: "Heavy-lift drone", body: "An industrial multirotor carries the cleaning nozzle to the façade, with a camera and sensors for positioning and monitoring." },
         { title: "Spray system", body: "A specialised nozzle applies water in a controlled pattern. Pressure is set for each surface during the site assessment." },
@@ -89,18 +89,18 @@ const en = {
       label: "Questions",
       title: "Frequently asked",
       items: [
-        { q: "Is drone façade cleaning allowed in the Middle East?", a: "Commercial drone work needs approval from each country's civil aviation authority, sometimes from a city authority as well, and each flight needs permission. Authorities have also suspended drone flights at times. We confirm what is allowed for your site, in writing, before any work is booked." },
+        { q: "Is drone façade cleaning safe?", a: "Nobody works at height, the area under the drone is closed off, and every job runs inside wind and visibility limits set for that site. The pressure is chosen for each surface, so the façade is cleaned without being damaged." },
         { q: "How high can the drone clean?", a: "The system reaches up to 120 metres. What is possible on your building also depends on its shape, the hose route and the conditions on site, which we check during the survey." },
         { q: "Does it replace cradles and rope access?", a: "It reduces the need for them on suitable façades. On very tall towers, the floors above the drone's reach still need the building's own access system." },
         { q: "Which surfaces can you clean?", a: "Glass and curtain walls, aluminium composite panels, concrete and stone. Pressure and method are set for each surface during the site assessment." },
-        { q: "What about privacy?", a: "In much of the Middle East, fitting a camera to a drone and photographing buildings both need prior permission. We use cameras only as the permit allows, and agree it with the building owner first." },
+        { q: "What about privacy?", a: "The camera is there to guide the cleaning and record the result. How it is used is agreed with the building owner before the job." },
       ],
     },
   },
   buildings: {
     eyebrow: "Buildings",
     title: "The façades of the Middle East, and how we clean them",
-    lede: "The Middle East builds tall and in glass, in one of the dustiest climates a façade can face. This is how we assess each kind of building, and an honest account of where a drone fits.",
+    lede: "The Middle East builds tall and in glass, in one of the dustiest climates a façade can face. This is how we assess each kind of building, and where a drone fits and where it doesn't.",
     systems: {
       label: "Façade types",
       title: "Surfaces we clean",
@@ -115,7 +115,7 @@ const en = {
     assess: {
       label: "Site assessment",
       title: "What we check on a tower",
-      intro: "Whether a drone is the right tool depends on the building. We check five things.",
+      intro: "Whether a drone is the right tool depends on the building. We check six things.",
       items: [
         { title: "Height and shape", body: "Setbacks, curves, fins and balconies decide how close the drone can work and in how many drops." },
         { title: "Airspace", body: "Distance from airports and heliports, no-fly zones, and the approvals that follow." },
@@ -147,7 +147,7 @@ const en = {
   contact: {
     eyebrow: "Contact",
     title: "Book a site survey",
-    lede: "Tell us about your building. We reply by email or phone with what is possible in your country today and the next steps.",
+    lede: "Tell us about your building. We'll reply by email or phone with what is possible and what happens next.",
     details: {
       email: "Email",
       phone: "Phone",
@@ -156,7 +156,7 @@ const en = {
       title: "What happens next",
       steps: [
         { title: "We get in touch", body: "By email or phone, in English or your language." },
-        { title: "We check the rules", body: "The approvals a drone needs at your address, and their current status." },
+        { title: "We look at your site", body: "The building, its height and the access around it." },
         { title: "You get a plan", body: "Scope, schedule, water routing, safety measures and price." },
       ],
     },
@@ -191,12 +191,12 @@ const en = {
   },
   cta: {
     label: "Next step",
-    title: "Find out what is possible for your building",
-    body: "Send us the address and height. We will reply with a plan.",
+    title: "Find out what a drone can do for your building",
+    body: "Send us the address and the height. We'll reply with the next steps.",
     button: "Book a site survey",
   },
   footer: {
-    blurb: "Drone façade cleaning for high-rise buildings. The crew stays on the ground while the drone cleans.",
+    blurb: "Drone façade cleaning and high-rise window cleaning for the Middle East and Asia. The drone goes up. Our crew stays on the ground.",
     pages: "Pages",
     contact: "Contact",
     disclaimer: "Deployment depends on façade geometry, weather, water routing and the conditions on site.",

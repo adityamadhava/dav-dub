@@ -8,7 +8,7 @@ import { locales, localeCodes, type Locale } from "@/lib/intl/locales";
 
 /**
  * The language menu in the header: the current language's own name, opening
- * a list of all sixteen. Each entry leads to the same page in that language.
+ * a list of all of them. Each entry leads to the same page in that language.
  */
 export default function LanguageSwitcher({ lang, label }: { lang: Locale; label: string }) {
   const pathname = usePathname();

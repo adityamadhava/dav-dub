@@ -7,6 +7,8 @@ import { useEffect, useState, type ReactNode } from "react";
 export interface Menu {
   label: string;
   href: string;
+  /** A line about the section, shown beside its links. */
+  intro?: string;
   links: { href: string; label: string; description?: string }[];
 }
 
@@ -54,7 +56,7 @@ export default function IntlNav({
       <nav aria-label={label} className="ms-auto hidden xl:block">
         <ul className="flex items-center gap-8">
           {menus.map((menu) => (
-            <li key={menu.label} className="group relative">
+            <li key={menu.label} className="group">
               <Link
                 href={menu.href}
                 aria-current={current(menu) ? "page" : undefined}
@@ -70,17 +72,40 @@ export default function IntlNav({
                 )}
               </Link>
               {menu.links.length > 0 && (
-                <div className="invisible absolute start-0 top-full z-50 w-[22rem] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <ul className="border border-dark/10 border-t-2 border-t-primary bg-white p-2 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.35)]">
-                    {menu.links.map((link) => (
-                      <li key={link.href + link.label}>
-                        <Link href={link.href} className="group/item block px-4 py-3 transition-colors hover:bg-studio">
-                          <span className="block text-[15px] font-medium text-dark group-hover/item:text-primary">{link.label}</span>
-                          {link.description && <span className="mt-1 block text-[13px] leading-snug text-dark/55">{link.description}</span>}
+                // A panel the full width of the header: the section on the left, its pages as a numbered list on the right.
+                <div className="invisible absolute inset-x-0 top-full z-50 -mt-5 pt-5 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="border-y border-dark/10 bg-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.18)]">
+                    <div className="mx-auto grid w-full max-w-[1680px] grid-cols-12 gap-8 px-12 py-12">
+                      <div className="col-span-4">
+                        <p className="intl-headline text-4xl leading-none text-dark">
+                          {menu.label}
+                          <span className="text-primary">.</span>
+                        </p>
+                        {menu.intro && <p className="mt-5 max-w-sm text-base leading-relaxed text-dark/65">{menu.intro}</p>}
+                        <Link href={menu.href} className="intl-label mt-8 inline-flex items-center gap-3 text-primary underline-offset-8 hover:underline">
+                          {menu.label}
+                          <span aria-hidden="true" className="rtl:-scale-x-100">
+                            &rarr;
+                          </span>
                         </Link>
-                      </li>
-                    ))}
-                  </ul>
+                      </div>
+                      <ul className="col-span-8 grid grid-cols-2 content-start gap-x-10 gap-y-2">
+                        {menu.links.map((link, i) => (
+                          <li key={link.href + link.label}>
+                            <Link href={link.href} className="group/item flex gap-5 border-t border-dark/10 py-4 transition-colors hover:border-primary">
+                              <span className="mt-0.5 font-mono text-xs font-medium text-primary">
+                                <bdi>{String(i + 1).padStart(2, "0")}</bdi>
+                              </span>
+                              <span>
+                                <span className="block text-base font-medium text-dark transition-colors group-hover/item:text-primary">{link.label}</span>
+                                {link.description && <span className="mt-1 block text-sm leading-relaxed text-dark/60">{link.description}</span>}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               )}
             </li>

@@ -3,10 +3,12 @@
 // and ENQUIRY_NOTIFY_FROM (an address on a domain verified with that
 // provider). ENQUIRY_WEBHOOK_URL, if set, receives the same enquiry as JSON.
 
-const to = process.env.ENQUIRY_NOTIFY_TO || "info@oneglyde.com";
+const to = process.env.ENQUIRY_NOTIFY_TO || "oneglyde.drones@gmail.com";
 const from = process.env.ENQUIRY_NOTIFY_FROM || "";
 
 export interface Enquiry {
+  /** A site survey, or a drone to buy or service. */
+  kind: "survey" | "sales" | "service";
   name: string;
   email: string;
   phone: string | null;
@@ -19,7 +21,9 @@ export interface Enquiry {
 
 const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const subjectOf = (enquiry: Enquiry) => `Site survey request — ${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}`;
+const subjects = { survey: "Site survey request", sales: "Drone purchase enquiry", service: "Drone service request" };
+
+const subjectOf = (enquiry: Enquiry) => `${subjects[enquiry.kind]} — ${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}`;
 
 /** Emails the enquiry; false (and a log line) when it could not be sent. */
 export async function emailEnquiry(enquiry: Enquiry): Promise<boolean> {
@@ -34,7 +38,7 @@ export async function emailEnquiry(enquiry: Enquiry): Promise<boolean> {
     ["Company or building", enquiry.company ?? "—"],
     ["Building type", enquiry.buildingType ?? "—"],
     ["Height or floors", enquiry.buildingHeight ?? "—"],
-    ["Address", enquiry.location ?? "—"],
+    [enquiry.kind === "survey" ? "Address" : "Country", enquiry.location ?? "—"],
     ["Message", enquiry.message ?? "—"],
   ];
   const subject = subjectOf(enquiry);

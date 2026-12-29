@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { aboutPage, applicationsPage, faqPage, howPage, intlSolutions, safetyPage, technologyPage } from "@/lib/intl/pages";
+import { aboutPage, applicationsPage, faqPage, howPage, intlSolutions, safetyPage, salesPage, solutionsPage, technologyPage } from "@/lib/intl/pages";
 import IntlLogo from "./IntlLogo";
 import IntlNav, { type Menu } from "./IntlNav";
 import { intlHref } from "@/lib/intl/config";
@@ -16,16 +16,22 @@ export default function IntlHeader({ lang, t }: { lang: Locale; t: Dictionary["n
   // The edition's own menu: its pages and their sections, under translated headings.
   const to = (page: string) => intlHref(lang, page);
   const menus: Menu[] = [
-    { label: t.technology, href: to("/technology"), links: technologyPage.systems.map((system) => ({ href: to(`/technology#${system.id}`), label: system.title })) },
-    { label: t.solutions, href: to("/solutions"), links: intlSolutions.map((solution) => ({ href: to(`/solutions/${solution.slug}`), label: solution.title, description: solution.summary })) },
+    { label: t.technology, href: to("/technology"), intro: "The drone takes the nozzle up to the glass. The water, the pump and our crew stay on the ground.", links: technologyPage.systems.map((system) => ({ href: to(`/technology#${system.id}`), label: system.title })) },
+    { label: t.solutions, href: to("/solutions"), intro: solutionsPage.lede, links: [
+        ...intlSolutions.map((solution) => ({ href: to(`/solutions/${solution.slug}`), label: solution.title, description: solution.summary })),
+        { href: to("/drone-sales"), label: salesPage.menuLabel, description: salesPage.menuSummary },
+      ],
+    },
     {
       label: t.applications,
       href: to("/applications"),
+      intro: applicationsPage.lede,
       links: [{ href: to("/buildings"), label: t.buildings }, ...applicationsPage.segments.map((segment) => ({ href: to(`/applications#${segment.id}`), label: segment.title }))],
     },
     {
       label: t.about,
       href: to("/about"),
+      intro: aboutPage.lede,
       links: [
         { href: to("/about"), label: aboutPage.eyebrow, description: aboutPage.storyTitle },
         { href: to("/about/safety"), label: safetyPage.eyebrow, description: safetyPage.title },
@@ -34,6 +40,7 @@ export default function IntlHeader({ lang, t }: { lang: Locale; t: Dictionary["n
     {
       label: t.resources,
       href: to("/how-it-works"),
+      intro: howPage.lede,
       links: [
         { href: to("/how-it-works"), label: howPage.eyebrow, description: howPage.title },
         { href: to("/how-it-works#comparison"), label: howPage.compareLabel, description: howPage.compareTitle },

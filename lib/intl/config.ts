@@ -10,6 +10,8 @@ export const intlPages = [
   "/contact",
   "/technology",
   "/solutions",
+  "/drone-sales",
+  "/drone-sales/enquiry",
   "/applications",
   "/about",
   "/about/safety",

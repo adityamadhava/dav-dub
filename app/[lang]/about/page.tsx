@@ -26,6 +26,43 @@ export default async function IntlAbout({ params }: Props) {
     <>
       <PageHero eyebrow={t.eyebrow} title={t.title} lede={t.lede} image="/images/glass-highrise.jpg" />
 
+      {/* the company: who One Glyde is, in three short paragraphs beside a burgundy rule */}
+      <section className={`bg-white ${sectionPadding}`}>
+        <Decor kind="diamonds" at="tr" />
+        <div className={`${container} grid gap-10 lg:grid-cols-12`}>
+          <div className="lg:col-span-5">
+            <Label index="01">{t.companyLabel}</Label>
+            <Heading className="mt-6">{t.companyTitle}</Heading>
+          </div>
+          <div className="space-y-6 border-s-2 border-[#7b1830] ps-6 md:ps-10 lg:col-span-6 lg:col-start-7">
+            {t.company.map((paragraph, i) => (
+              <p key={i} className={i === 0 ? "intl-headline text-2xl leading-snug text-dark md:text-3xl" : "text-base leading-relaxed text-dark/75 md:text-lg"}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* mission and vision: two statements side by side on black */}
+      <section className={`bg-night text-white ${sectionPadding}`}>
+        <Decor kind="orbit" at="bl" />
+        <div className={container}>
+          <Label index="02">{t.purposeLabel}</Label>
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {[t.mission, t.vision].map((item, i) => (
+              <article key={item.label} className={`flex flex-col rounded-3xl p-8 md:p-12 ${i === 0 ? "bg-[#7b1830]" : "border border-white/15 bg-white/[0.04]"}`}>
+                <p className="intl-label text-white/70">{item.label}</p>
+                <h2 className="intl-headline mt-8 text-3xl leading-tight text-white md:text-4xl">{item.statement}</h2>
+                <div className="mt-auto pt-8">
+                  <p className="border-t border-white/20 pt-6 text-base leading-relaxed text-white/75 md:text-lg">{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* what we do: a pinned heading beside the story, then a wide photograph */}
       <section className={`bg-canvas ${sectionPadding}`}>
         <Decor kind="target" at="bl" />

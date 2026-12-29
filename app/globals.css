@@ -155,7 +155,7 @@ body {
 }
 
 /* ── Middle East & Asia edition (/intl) ─────────────────────────────────────
-   Its pages are written in sixteen languages and both directions. The brand's
+   Its pages are written in several languages and both directions. The brand's
    Latin display style (uppercase, tightly tracked, tight leading) would break
    joined scripts such as Arabic and crush tall ones such as Thai or Malayalam,
    so headings and labels get a second voice for those languages. */
@@ -448,11 +448,11 @@ html[data-edition="intl"] [data-film] {
     animation: intl-kenburns 9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   /* The header's menu links draw a burgundy line under themselves on hover. */
-  html[data-edition="intl"] header nav a {
+  html[data-edition="intl"] header nav > ul > li > a {
     background: linear-gradient(var(--color-primary-light), var(--color-primary-light)) 0 100% / 0 1px no-repeat;
     transition: background-size 0.4s ease, color 0.3s ease;
   }
-  html[data-edition="intl"] header nav a:hover {
+  html[data-edition="intl"] header nav > ul > li > a:hover {
     background-size: 100% 1px;
   }
   /* Buttons and pills lift a touch under the pointer. */

@@ -1,7 +1,7 @@
 # One Glyde website
 
 Drone façade cleaning for high-rise buildings in the Middle East and Asia.
-A Next.js (App Router) site in sixteen languages, three of them right to left.
+A Next.js (App Router) site in five languages: English, Arabic, Hindi, Urdu and Persian (Arabic, Urdu and Persian read right to left).
 
 ## Run it
 
@@ -34,5 +34,5 @@ emailed and/or posted to a webhook. Set up at least one route in `.env.local`
 
 - Set `NEXT_PUBLIC_SITE_URL` to the live domain.
 - Set up the contact form's email or webhook.
-- Translations other than English were machine-written and need a native review.
+- The Arabic, Hindi, Urdu and Persian translations were machine-written and need a native review.
 - Replace the placeholder photographs and confirm the rights to each image.
