@@ -20,7 +20,7 @@ export const intlSocial = {
 };
 
 /** The edition's own address for enquiries. */
-export const intlEmail = "oneglyde.drones@gmail.com";
+export const intlEmail = "oneglyde19@gmail.com";
 
 /** A country's name in the page's language: countryName("AE", "ar"). */
 export function countryName(code: string, lang: Locale): string {
