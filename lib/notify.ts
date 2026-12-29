@@ -7,8 +7,8 @@ const to = process.env.ENQUIRY_NOTIFY_TO || "oneglyde.drones@gmail.com";
 const from = process.env.ENQUIRY_NOTIFY_FROM || "";
 
 export interface Enquiry {
-  /** A site survey, or a drone to buy or service. */
-  kind: "survey" | "sales" | "service";
+  /** A site survey, a drone to buy or service, or a quote asked for on the ads landing page. */
+  kind: "survey" | "sales" | "service" | "quote";
   name: string;
   email: string;
   phone: string | null;
@@ -17,11 +17,13 @@ export interface Enquiry {
   buildingHeight: string | null;
   location: string | null;
   message: string | null;
+  /** Where an ad click came from (utm_source and the like), when the address carried it. */
+  campaign: string | null;
 }
 
 const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const subjects = { survey: "Site survey request", sales: "Drone purchase enquiry", service: "Drone service request" };
+const subjects = { survey: "Site survey request", sales: "Drone purchase enquiry", service: "Drone service request", quote: "Quote request (landing page)" };
 
 const subjectOf = (enquiry: Enquiry) => `${subjects[enquiry.kind]} — ${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}`;
 
@@ -40,6 +42,7 @@ export async function emailEnquiry(enquiry: Enquiry): Promise<boolean> {
     ["Height or floors", enquiry.buildingHeight ?? "—"],
     [enquiry.kind === "survey" ? "Address" : "Country", enquiry.location ?? "—"],
     ["Message", enquiry.message ?? "—"],
+    ["Campaign", enquiry.campaign ?? "—"],
   ];
   const subject = subjectOf(enquiry);
   const text = lines.map(([label, value]) => `${label}: ${value}`).join("\n");

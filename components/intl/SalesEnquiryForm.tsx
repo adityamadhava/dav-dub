@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Field, inputClass } from "../forms/FormParts";
 import { salesPage } from "@/lib/intl/pages";
+import { trackLead } from "@/lib/track";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 
 type Intent = "sales" | "service";
@@ -71,6 +72,7 @@ export default function SalesEnquiryForm({ language }: { language: string }) {
         setErrors({ form: t.failed });
         return;
       }
+      trackLead(intent);
       setSent(true);
       setFields(empty);
     } catch {

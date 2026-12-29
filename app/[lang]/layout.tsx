@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Noto_Naskh_Arabic, Noto_Sans_Arabic, Outfit, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
-import { SocialRail } from "@/components/intl/SocialLinks";
-import IntlMotion from "@/components/intl/IntlMotion";
-import IntlFooter from "@/components/intl/IntlFooter";
-import IntlHeader from "@/components/intl/IntlHeader";
+import TagManager from "@/components/TagManager";
+import Tracking from "@/components/Tracking";
 import { getDictionary } from "@/lib/intl/dictionary";
 import { isLocale, localeCodes, localeInfo } from "@/lib/intl/locales";
 import { getSiteUrl, isPreviewDeployment } from "@/lib/site";
@@ -66,19 +64,15 @@ export default async function IntlLayout({
   return (
     <html lang={info.htmlLang} dir={info.dir} data-theme={theme} data-latin={info.latin} data-edition="intl">
       <body className={`${inter.variable} ${playfair.variable} ${outfit.variable} ${plexMono.variable} ${notoArabic.variable} ${naskh.variable} font-sans`}>
+        <TagManager />
+        <Tracking />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-dark focus:shadow-lg"
         >
           {dict.nav.skip}
         </a>
-        <IntlHeader lang={lang} t={dict.nav} />
-        <main id="main-content" className="min-h-screen">
-          {children}
-        </main>
-        <IntlMotion />
-        <SocialRail />
-        <IntlFooter lang={lang} dict={dict} />
+        {children}
       </body>
     </html>
   );

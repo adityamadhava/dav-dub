@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { Field, inputClass } from "../forms/FormParts";
 import type { Dictionary } from "@/lib/intl/dictionary";
+import { trackLead } from "@/lib/track";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 
 interface Fields {
@@ -104,6 +105,7 @@ export default function IntlEnquiryForm({
         setErrors({ form: t.errors.failed });
         return;
       }
+      trackLead("survey");
       setSent(true);
       setFields(empty);
     } catch {

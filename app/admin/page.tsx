@@ -4,7 +4,7 @@ import { listLeads, type Lead } from "@/lib/leads";
 
 export const dynamic = "force-dynamic";
 
-const kinds = { survey: "Site survey", sales: "Buy a drone", service: "Service a drone" };
+const kinds = { survey: "Site survey", sales: "Buy a drone", service: "Service a drone", quote: "Quote (landing page)" };
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai" });
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -51,6 +51,7 @@ function LeadCard({ lead }: { lead: Lead }) {
         <Row label="Location" value={lead.location} />
         <Row label="Building" value={lead.buildingType} />
         <Row label="Height" value={lead.buildingHeight} />
+        <Row label="Campaign" value={lead.campaign ?? null} />
       </dl>
       {lead.message ? <p className="mt-4 whitespace-pre-line rounded-xl bg-[#f6f1ec] p-4 text-sm leading-relaxed">{lead.message}</p> : null}
     </li>
