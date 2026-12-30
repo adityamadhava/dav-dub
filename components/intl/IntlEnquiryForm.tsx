@@ -3,6 +3,9 @@
 import { type FormEvent, useState } from "react";
 import { Field, inputClass } from "../forms/FormParts";
 import type { Dictionary } from "@/lib/intl/dictionary";
+import { useParams, useRouter } from "next/navigation";
+import { intlHref } from "@/lib/intl/config";
+import type { Locale } from "@/lib/intl/locales";
 import { trackLead } from "@/lib/track";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 
@@ -55,6 +58,8 @@ export default function IntlEnquiryForm({
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const router = useRouter();
+  const { lang } = useParams<{ lang: Locale }>();
 
   const set = (key: keyof Fields, value: string) => {
     setFields((prev) => ({ ...prev, [key]: value }));
@@ -108,6 +113,8 @@ export default function IntlEnquiryForm({
       trackLead("survey");
       setSent(true);
       setFields(empty);
+      // one page for every form, so a visit to it is a lead
+      router.push(intlHref(lang, "/thank-you"));
     } catch {
       setErrors({ form: t.errors.failed });
     } finally {

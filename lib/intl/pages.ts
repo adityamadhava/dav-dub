@@ -458,3 +458,20 @@ export const landingPage = {
   call: "Call",
   whatsapp: "WhatsApp",
 } as const;
+
+/** The page every form ends on, on the site and the landing page alike. */
+export const thanksPage = {
+  metaTitle: "Thank You | One Glyde",
+  label: "Enquiry received",
+  title: "Thank you. We have your enquiry",
+  body: "Someone from our team will call or email you shortly, on the details you gave us.",
+  next: [
+    { title: "We call you", body: "A short call to understand the building and what you need." },
+    { title: "Site survey", body: "We look at the façade, the height and the access around it." },
+    { title: "Written plan", body: "You get the scope, the schedule and the price in writing." },
+  ],
+  home: "Back to the website",
+  call: "Call us",
+  whatsapp: "WhatsApp",
+  mail: "Anything to add? Write to",
+} as const;

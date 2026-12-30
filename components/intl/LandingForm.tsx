@@ -2,6 +2,9 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import { landingPage } from "@/lib/intl/pages";
+import { useParams, useRouter } from "next/navigation";
+import { intlHref } from "@/lib/intl/config";
+import type { Locale } from "@/lib/intl/locales";
 import { trackLead } from "@/lib/track";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 
@@ -22,6 +25,8 @@ export default function LandingForm({ language }: { language: string }) {
   const [campaign, setCampaign] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const router = useRouter();
+  const { lang } = useParams<{ lang: Locale }>();
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -74,6 +79,8 @@ export default function LandingForm({ language }: { language: string }) {
       trackLead("quote");
       setSent(true);
       setFields(empty);
+      // one page for every form, so a visit to it is a lead
+      router.push(intlHref(lang, "/thank-you"));
     } catch {
       setErrors({ form: t.failed });
     } finally {

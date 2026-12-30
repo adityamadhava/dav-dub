@@ -3,6 +3,9 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Field, inputClass } from "../forms/FormParts";
 import { salesPage } from "@/lib/intl/pages";
+import { useParams, useRouter } from "next/navigation";
+import { intlHref } from "@/lib/intl/config";
+import type { Locale } from "@/lib/intl/locales";
 import { trackLead } from "@/lib/track";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 
@@ -24,6 +27,8 @@ export default function SalesEnquiryForm({ language }: { language: string }) {
   const [errors, setErrors] = useState<Partial<Record<Key | "form", string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const router = useRouter();
+  const { lang } = useParams<{ lang: Locale }>();
 
   // The cards on the sales page link here as ?intent=sales / ?intent=service.
   useEffect(() => {
@@ -75,6 +80,8 @@ export default function SalesEnquiryForm({ language }: { language: string }) {
       trackLead(intent);
       setSent(true);
       setFields(empty);
+      // one page for every form, so a visit to it is a lead
+      router.push(intlHref(lang, "/thank-you"));
     } catch {
       setErrors({ form: t.failed });
     } finally {
