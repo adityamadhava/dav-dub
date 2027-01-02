@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Noto_Naskh_Arabic, Noto_Sans_Arabic, Outfit, Playfair_Display } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Newsreader, Noto_Naskh_Arabic, Noto_Sans_Arabic, Outfit, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
 import TagManager from "@/components/TagManager";
 import Tracking from "@/components/Tracking";
@@ -19,6 +19,9 @@ const inter = Inter({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "
 // Used by the pages shared with the main site.
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", preload: false });
 const playfair = Playfair_Display({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-playfair", display: "swap" });
+// the name "One Glyde" set large: a softer serif, upright and italic
+// loaded with its optical-size axis: at this size it needs the fine display cut, not the sturdy text cut
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-wordmark", display: "swap", preload: false });
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin", "latin-ext", "vietnamese"],
   weight: ["400", "500"],
@@ -63,7 +66,7 @@ export default async function IntlLayout({
 
   return (
     <html lang={info.htmlLang} dir={info.dir} data-theme={theme} data-latin={info.latin} data-edition="intl">
-      <body className={`${inter.variable} ${playfair.variable} ${outfit.variable} ${plexMono.variable} ${notoArabic.variable} ${naskh.variable} font-sans`}>
+      <body className={`${inter.variable} ${playfair.variable} ${newsreader.variable} ${outfit.variable} ${plexMono.variable} ${notoArabic.variable} ${naskh.variable} font-sans`}>
         <TagManager />
         <Tracking />
         <a

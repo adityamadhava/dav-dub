@@ -127,7 +127,7 @@ export default function IntlNav({
           aria-controls="intl-menu"
           aria-label={openLabel}
           onClick={() => setOpen((value) => !value)}
-          className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-dark/20 xl:hidden"
+          className="og-tone flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-dark/20 xl:hidden"
         >
           <span className={`h-px w-5 bg-dark transition-transform duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
           <span className={`h-px w-5 bg-dark transition-transform duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />

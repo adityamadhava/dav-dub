@@ -46,7 +46,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={`${label}: ${current.name}`}
-        className="flex h-11 items-center gap-2.5 border border-dark/20 px-3.5 text-sm font-medium text-dark transition-colors hover:border-primary"
+        className="og-tone flex h-11 items-center gap-2.5 border border-dark/20 px-3.5 text-sm font-medium text-dark transition-colors hover:border-primary"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] text-primary" fill="none" stroke="currentColor" strokeWidth={1.6}>
           <circle cx="12" cy="12" r="9" />

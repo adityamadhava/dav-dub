@@ -10,11 +10,15 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@vercel/blob": "^3.0.1",
     "framer-motion": "^12.23.12",
+    "gsap": "^3.15.1",
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
@@ -22,6 +26,7 @@
     "@types/node": "^22.17.2",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "@types/three": "^0.188.0",
     "eslint": "^9.33.0",
     "eslint-config-next": "^15.5.0",
     "tailwindcss": "^4.1.12",

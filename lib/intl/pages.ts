@@ -16,6 +16,7 @@ export const technologyPage = {
     {
       id: "platform",
       title: "Heavy-lift cleaning drone",
+      summary: "An industrial multirotor that carries the nozzle and hose up the building.",
       body: "An industrial multirotor carries the nozzle and the hose up the building. It doesn't carry the water, so all of its lifting power goes into reaching the glass and holding steady in front of it.",
       points: ["Reaches up to 120 metres", "Carries the nozzle and hose, not the water", "Camera and sensors for positioning"],
       image: "/images/drone-cleaning-platform.jpg",
@@ -23,6 +24,7 @@ export const technologyPage = {
     {
       id: "spray-system",
       title: "Spray and washing nozzle",
+      summary: "An even, controlled wash, with the pressure set for each surface.",
       body: "The nozzle lays water on the façade in an even, controlled pattern. We choose the pressure during the site assessment, because coated glass, aluminium cladding and stone can't all be washed the same way.",
       points: ["Pressure set for each surface", "Even, controlled pattern", "Fed from the ground without a break"],
       image: "/images/hero-drone-facade.jpg",
@@ -30,6 +32,7 @@ export const technologyPage = {
     {
       id: "water-supply",
       title: "RO water and ground unit",
+      summary: "Water filtered to RO quality and pumped up from the ground.",
       body: "Desert dust and hard tap water are what leave marks on glass. Our ground unit filters the water to RO quality and pumps it up the hose, so the glass dries clean with far fewer spots.",
       points: ["RO purified water", "Pump and tanks stay on the ground", "Managed hose from unit to drone"],
       image: "/images/ground-water-system.jpg",
@@ -37,6 +40,7 @@ export const technologyPage = {
     {
       id: "cleaning-path",
       title: "Planned cleaning path",
+      summary: "Each side flown drop by drop, on the route planned at the survey.",
       body: "We split each side of the building into vertical drops and fly them in order, using the route worked out at the survey. The crew watches a live camera view the whole time, so no panel is missed and none is washed twice.",
       points: ["Route planned from the survey", "Covered zone by zone", "Live camera view for the crew"],
       image: "/images/glass-highrise.jpg",
@@ -44,6 +48,7 @@ export const technologyPage = {
     {
       id: "safety",
       title: "Safety and control",
+      summary: "Flown from the ground, inside limits agreed for your building.",
       body: "Before any flight we look at the façade, the wind and the ground underneath. The crew then flies from the ground, inside limits agreed for that building.",
       points: ["Closed-off zone under the work area", "Wind and visibility limits for each site", "Emergency steps agreed with your team"],
       image: "/images/residential-towers.jpg",
@@ -153,12 +158,12 @@ export const applicationsPage = {
   title: "The buildings we clean",
   lede: "If a building is tall, gets dusty and is hard for people to reach, we can probably help. This is how we plan the work for each type.",
   segments: [
-    { id: "commercial", title: "Office towers and business districts", body: "The façade of a glass tower is the first thing a tenant or visitor sees. We clean outside office hours, and can run one programme across several towers.", points: ["Curtain walls and glazing", "Cleaning outside office hours", "One programme for a district or campus"], image: "/images/glass-highrise.jpg" },
-    { id: "residential", title: "Residential towers and communities", body: "Apartment blocks get cleaned without a cradle going past people's balconies and bedroom windows. We agree the dates and zones with the owners' association or the building manager.", points: ["Planned with the building manager", "Zones agreed around residents", "Annual programmes"], image: "/images/residential-towers.jpg" },
-    { id: "hospitality-healthcare", title: "Hotels and hospitals", body: "These buildings never close, and guests and patients do notice the outside. We work in short windows, away from entrances and occupied rooms.", points: ["Quiet, planned access", "Kept clear of guest and patient areas", "Regular cleaning cycles"], image: "/images/hotel-facade.jpg" },
-    { id: "retail-transport", title: "Malls and airports", body: "Big glass frontages and roofs sit above busy public areas. We close off the ground below and work at night or in quiet hours.", points: ["Large areas of glass", "Closed-off zones over public areas", "Night and off-peak work"], image: "/images/commercial-mall.jpg" },
-    { id: "industrial", title: "Industrial plants and warehouses", body: "Large sheds and tall structures collect dust quickly. The drone reaches sides of a building that would otherwise need scaffolding.", points: ["Tall structures", "Inspection before and after", "Planned maintenance"], image: "/images/industrial-warehouse.jpg" },
-    { id: "heritage", title: "Landmarks and heritage buildings", body: "On a sensitive building nobody wants scaffolding, and nobody wants anything fixed to the wall. We agree the method against the conservation requirements before any water touches the stone.", points: ["Method agreed with conservators", "Nothing fixed to the structure", "Inspection before and after"], image: "/images/heritage-monument.jpg" },
+    { id: "commercial", title: "Office towers and business districts", summary: "Glass towers cleaned outside office hours, one building or a whole district.", body: "The façade of a glass tower is the first thing a tenant or visitor sees. We clean outside office hours, and can run one programme across several towers.", points: ["Curtain walls and glazing", "Cleaning outside office hours", "One programme for a district or campus"], image: "/images/glass-highrise.jpg" },
+    { id: "residential", title: "Residential towers and communities", summary: "Apartment blocks washed without a cradle passing balconies and windows.", body: "Apartment blocks get cleaned without a cradle going past people's balconies and bedroom windows. We agree the dates and zones with the owners' association or the building manager.", points: ["Planned with the building manager", "Zones agreed around residents", "Annual programmes"], image: "/images/residential-towers.jpg" },
+    { id: "hospitality-healthcare", title: "Hotels and hospitals", summary: "Short, quiet working windows, away from entrances and occupied rooms.", body: "These buildings never close, and guests and patients do notice the outside. We work in short windows, away from entrances and occupied rooms.", points: ["Quiet, planned access", "Kept clear of guest and patient areas", "Regular cleaning cycles"], image: "/images/hotel-facade.jpg" },
+    { id: "retail-transport", title: "Malls and airports", summary: "Large glass frontages and roofs, cleaned at night or in quiet hours.", body: "Big glass frontages and roofs sit above busy public areas. We close off the ground below and work at night or in quiet hours.", points: ["Large areas of glass", "Closed-off zones over public areas", "Night and off-peak work"], image: "/images/commercial-mall.jpg" },
+    { id: "industrial", title: "Industrial plants and warehouses", summary: "Tall sheds and structures reached without building scaffolding.", body: "Large sheds and tall structures collect dust quickly. The drone reaches sides of a building that would otherwise need scaffolding.", points: ["Tall structures", "Inspection before and after", "Planned maintenance"], image: "/images/industrial-warehouse.jpg" },
+    { id: "heritage", title: "Landmarks and heritage buildings", summary: "A method agreed with conservators, with nothing fixed to the wall.", body: "On a sensitive building nobody wants scaffolding, and nobody wants anything fixed to the wall. We agree the method against the conservation requirements before any water touches the stone.", points: ["Method agreed with conservators", "Nothing fixed to the structure", "Inspection before and after"], image: "/images/heritage-monument.jpg" },
   ],
 };
 

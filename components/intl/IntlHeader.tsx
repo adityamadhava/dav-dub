@@ -16,7 +16,7 @@ export default function IntlHeader({ lang, t }: { lang: Locale; t: Dictionary["n
   // The edition's own menu: its pages and their sections, under translated headings.
   const to = (page: string) => intlHref(lang, page);
   const menus: Menu[] = [
-    { label: t.technology, href: to("/technology"), intro: "The drone takes the nozzle up to the glass. The water, the pump and our crew stay on the ground.", links: technologyPage.systems.map((system) => ({ href: to(`/technology#${system.id}`), label: system.title })) },
+    { label: t.technology, href: to("/technology"), intro: "The drone takes the nozzle up to the glass. The water, the pump and our crew stay on the ground.", links: technologyPage.systems.map((system) => ({ href: to(`/technology#${system.id}`), label: system.title, description: system.summary })) },
     { label: t.solutions, href: to("/solutions"), intro: solutionsPage.lede, links: [
         ...intlSolutions.map((solution) => ({ href: to(`/solutions/${solution.slug}`), label: solution.title, description: solution.summary })),
         { href: to("/drone-sales"), label: salesPage.menuLabel, description: salesPage.menuSummary },
@@ -26,7 +26,10 @@ export default function IntlHeader({ lang, t }: { lang: Locale; t: Dictionary["n
       label: t.applications,
       href: to("/applications"),
       intro: applicationsPage.lede,
-      links: [{ href: to("/buildings"), label: t.buildings }, ...applicationsPage.segments.map((segment) => ({ href: to(`/applications#${segment.id}`), label: segment.title }))],
+      links: [
+        { href: to("/buildings"), label: t.buildings, description: "The façade types we clean, from glass curtain walls to cladding and stone." },
+        ...applicationsPage.segments.map((segment) => ({ href: to(`/applications#${segment.id}`), label: segment.title, description: segment.summary })),
+      ],
     },
     {
       label: t.about,
@@ -50,7 +53,7 @@ export default function IntlHeader({ lang, t }: { lang: Locale; t: Dictionary["n
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-dark/10 bg-white/95 text-dark shadow-[0_1px_20px_-12px_rgba(0,0,0,0.35)] backdrop-blur">
+    <header className="og-site-header sticky top-0 z-40 border-b border-dark/10 bg-white/95 text-dark shadow-[0_1px_20px_-12px_rgba(0,0,0,0.35)] backdrop-blur">
       <div className="mx-auto flex w-full max-w-[1680px] items-center gap-3 px-5 py-3 sm:px-8 lg:px-12 xl:gap-9 xl:py-5">
         <Link href={intlHref(lang)} className="flex shrink-0 items-center gap-3" aria-label={t.siteName}>
           <IntlLogo className="text-base sm:text-lg" />
